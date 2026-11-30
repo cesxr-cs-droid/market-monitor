@@ -1,0 +1,8 @@
+# created when the notebook runs
+market_twin.db
+data.xlsx
+
+# python / jupyter
+.venv/
+__pycache__/
+.ipynb_checkpoints/

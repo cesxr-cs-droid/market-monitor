@@ -1,0 +1,10 @@
+yfinance
+pandas
+numpy
+pandas-datareader
+scikit-learn
+plotly
+schedule
+openpyxl
+notebook
+nbformat
