@@ -13,14 +13,14 @@ Academic project for *Programming Fundamentals* by Cesar Cabañas. Nothing here 
 | 3. Storage | Saves prices and one JSON snapshot per day in SQLite | `save_prices()`, `save_snapshot()` |
 | 4. Regime detection | Gaussian mixture model labels each day calm or turbulent and gives the probability | `detect_regimes()` |
 | 5. Dashboard | Three-panel Plotly figure with turbulent periods shaded | `build_dashboard()` |
-| 6. Auto-update | Repeats the whole cycle on a schedule | `refresh_twin()`, `run_forever()` |
+| 6. Auto-update | Repeats the whole cycle on a schedule | `refresh_monitor()`, `run_forever()` |
 
 ```
 Yahoo Finance + FRED -> fetch_data -> compute_state -> detect_regimes -> build_dashboard
                             |                               |
-                            +-------> SQLite (market_twin.db) <-------+
+                            +-------> SQLite (market_monitor.db) <-------+
                                         ^
-                       refresh_twin() <- run_forever()  (every weekday, 17:30)
+                       refresh_monitor() <- run_forever()  (every weekday, 17:30)
 ```
 
 ## Quick start
@@ -28,24 +28,24 @@ Yahoo Finance + FRED -> fetch_data -> compute_state -> detect_regimes -> build_d
 Requires Python 3.10 or newer and an internet connection (Yahoo Finance and FRED).
 
 ```bash
-git clone https://github.com/cesxr-cs-droid/market-twin.git
-cd market-twin
+git clone https://github.com/cesxr-cs-droid/market-monitor.git
+cd market-monitor
 
 python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-jupyter notebook notebooks/market_twin_demo.ipynb
+jupyter notebook notebooks/market_monitor_demo.ipynb
 ```
 
 ## How to use it
 
 1. **Run the cells from top to bottom** (Kernel > Restart & Run All). The first cell installs the libraries if you skipped `pip install`.
 2. **Ingestion** prints the number of rows and the date range. The last date should be the latest trading day. The raw table is also saved to `data.xlsx`.
-3. **State and storage**: the last rows of the state table appear, and `Database ready at market_twin.db` confirms the database.
+3. **State and storage**: the last rows of the state table appear, and `Database ready at market_monitor.db` confirms the database.
 4. **Regimes** prints how many days fall in each regime and the average features of each. The turbulent group should show the higher VIX and volatility.
 5. **Dashboard** opens the interactive figure: S&P 500 with turbulent periods shaded, VIX against the 10-year yield, and rolling correlations. Hover, zoom and toggle series in the legend.
-6. **Auto-update**: the last cell runs `refresh_twin(backfill=True)` once, which fills the database with one snapshot per day of history. Then:
+6. **Auto-update**: the last cell runs `refresh_monitor(backfill=True)` once, which fills the database with one snapshot per day of history. Then:
 
 ```python
 run_forever()                    # every weekday at 17:30 (your computer's clock)
@@ -103,18 +103,18 @@ turbulent = int(X["VIX"].groupby(labels).mean().idxmax())
 ## Repository structure
 
 ```
-market-twin/
+market-monitor/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
 ├── notebooks/
-│   ├── market_twin_demo.ipynb        # presentation edition: ingestion -> dashboard + auto-update
-│   └── market_twin_extended.ipynb    # adds Monte Carlo simulation and validation (not part of the presentation)
+│   ├── market_monitor_demo.ipynb        # presentation edition: ingestion -> dashboard + auto-update
+│   └── market_monitor_extended.ipynb    # adds Monte Carlo simulation and validation (not part of the presentation)
 └── docs/
     └── timeline.pdf                  # final 10-week timeline
 ```
 
-Created when the notebook runs: `market_twin.db` (the monitor's memory) and `data.xlsx` (the raw table).
+Created when the notebook runs: `market_monitor.db` (the monitor's memory) and `data.xlsx` (the raw table).
 
 ## Limitations
 
