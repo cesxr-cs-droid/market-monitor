@@ -1,6 +1,6 @@
-# US Market Health Twin
+# US Market Health Monitor
 
-A **digital twin of the US stock market** in Python. It tracks the main US indexes (S&P 500, Dow Jones, Nasdaq, Russell 2000), the VIX and two macro series, turns them into a daily **state**, labels every day as **calm or turbulent**, draws an interactive **dashboard** and **refreshes itself every weekday**.
+A **monitor of the US stock market** in Python. It tracks the main US indexes (S&P 500, Dow Jones, Nasdaq, Russell 2000), the VIX and two macro series, turns them into a daily **state**, labels every day as **calm or turbulent**, draws an interactive **dashboard** and **refreshes itself every weekday**.
 
 Academic project for *Programming Fundamentals* by Cesar Cabañas. Nothing here is investment advice.
 
@@ -64,7 +64,7 @@ market = yf.download(list(INDEXES.values()), start=start, end=end,
                      auto_adjust=True, progress=False)["Close"]
 ```
 
-`end` is exclusive in yfinance, so the code adds one day to include today's close. It is an unofficial scraper of Yahoo Finance, which is fine for a class project but can change without notice. The FRED series come from `pandas-datareader`, and the unemployment rate is shifted 35 days so the twin never uses a number before it was published.
+`end` is exclusive in yfinance, so the code adds one day to include today's close. It is an unofficial scraper of Yahoo Finance, which is fine for a class project but can change without notice. The FRED series come from `pandas-datareader`, and the unemployment rate is shifted 35 days so the monitor never uses a number before it was published.
 
 ### 2. `pandas` (with `NumPy`): computing the state
 Every feature is a rolling window that looks backward only, so the row for day t never uses data after day t.
@@ -114,7 +114,7 @@ market-twin/
     └── timeline.pdf                  # final 10-week timeline
 ```
 
-Created when the notebook runs: `market_twin.db` (the twin's memory) and `data.xlsx` (the raw table).
+Created when the notebook runs: `market_twin.db` (the monitor's memory) and `data.xlsx` (the raw table).
 
 ## Limitations
 
